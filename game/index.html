@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEROWORKS · Skyfreight Physics Atelier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322393c'/%3E%3Cpath d='M12 46L32 12 52 46H40L32 30 24 46Z' fill='%23efbb6b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="workshop" aria-label="Physics workshop. Choose a tool and click the scene to build."></canvas>
+<header>
+  <div class="brand"><span class="mark">A</span><div><h1>AEROWORKS<span> / </span></h1><p>SKYFREIGHT PHYSICS ATELIER</p></div></div>
+  <div class="top-controls"><button id="undo" title="Undo build edit (Ctrl+Z)">↶ <span>Undo</span></button><button id="save">Save</button><button id="load">Load</button><button id="help">? <span>Guide</span></button><button id="sound" aria-pressed="false">Sound off</button><button id="run" class="primary">▶ Run simulation <kbd>SPACE</kbd></button></div>
+</header>
+<section class="contract-panel">
+  <div class="eyebrow" id="contract-tag">01 / SKYFREIGHT</div>
+  <select id="contract" aria-label="Choose contract"><option value="0">The long way over</option><option value="1">Lighter than air</option><option value="2">Built to take it</option><option value="3">Free yard</option></select>
+  <p id="objective"></p><div class="progress-track"><i id="progress"></i></div>
+  <div class="contract-bottom"><span id="status">READY TO EXPERIMENT</span><span id="time">0.0s</span></div>
+</section>
+<aside class="telemetry"><div><i class="live-dot"></i><b id="phase">BUILD MODE</b></div><p><strong id="part-count">0</strong> PARTS <span>·</span> <strong id="joint-count">0</strong> JOINTS</p><div class="stress-key"><i></i> JOINT STRESS <span>LOW → HIGH</span></div><div class="switches"><button id="slow" aria-pressed="false">◷ ¼ speed</button><button id="stress" aria-pressed="false">Stress view</button></div></aside>
+<div id="notice" role="status"></div>
+<div class="result" id="result" hidden><span id="result-icon">✓</span><h2 id="result-title">Delivery complete</h2><p id="result-text"></p><button id="next" class="primary">Next contract →</button><button id="retry">↶ Back to blueprint</button></div>
+<footer>
+  <div class="tool-heading"><span>THE PARTS BENCH</span><span id="tool-hint">Drag parts to move · Select a part to inspect</span><span><label><input id="snap" type="checkbox" checked> SNAP</label> <button id="clear">Clear parts</button></span></div>
+  <nav id="tools" aria-label="Build tools"></nav>
+  <div class="bottom-line"><span><kbd>Q E</kbd> rotate <kbd>DEL</kbd> remove <kbd>C</kbd> clone <kbd>R</kbd> rebuild <kbd>F</kbd> fullscreen</span><div><button id="rover">+ Rover</button><button id="airship">+ Airship</button><label>GRAVITY <select id="gravity"><option value="1">Earth</option><option value="0.4">Moon</option><option value="0">Zero</option></select></label><button id="motion">Motion on</button></div></div>
+</footer>
+<div class="inspector" id="inspector" hidden><b id="selection-name"></b><span id="selection-info"></span><button id="power">Toggle power</button><button id="pin">Pin / unpin</button><button id="delete">Delete</button></div>
+<dialog id="guide"><button id="close-help" class="close">×</button><div class="eyebrow">A FIELD GUIDE FOR CURIOUS ENGINEERS</div><h2>Build. Break. Fly.<em>Try again.</em></h2><div class="guide-grid"><article><b>01 — MAKE A MACHINE</b><p>Click a part in the bench, then click the sky to place it. Timber and steel drag from end to end. Motor wheels and lift cells auto-connect to a nearby part.</p></article><article><b>02 — JOIN THE DOTS</b><p>Choose Cable, Weld or Hinge. Click a part, then another part. Cables can start in the sky as a fixed anchor. Welds hold an angle; hinges let wheels spin.</p></article><article><b>03 — LET PHYSICS DECIDE</b><p>Space runs or pauses. Orange cargo is your delivery. Motors drive right; lift cells rise toward thinner air; thrusters push along their arrow. Drag any body while running.</p></article><article><b>04 — LEARN FROM THE WRECK</b><p>R restores your launch blueprint. Red cables are stressed. Blast tests weak spots. Use quarter speed, zero gravity, or Free yard to explore. Save keeps a design on this browser.</p></article></div><p class="guide-note">Q / E rotate · C clone · Delete removes · Ctrl+Z undo · Escape cancels tool · F fullscreen</p><button id="start" class="primary">Let's make something fly →</button></dialog>
+<script src="vendor/matter.min.js"></script><script type="module" src="src/main.js"></script>
+</body></html>
